@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DV Clipss</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#080d19;
+ color:white;
+}
+header{
+ padding:22px;
+ text-align:center;
+ background:#101d35;
+ border-bottom:1px solid #263c62;
+}
+.logo{font-size:32px;font-weight:900;color:#55aaff}
+header p{color:#a9bad2}
+main{max-width:750px;margin:35px auto;padding:18px}
+h1{text-align:center;font-size:27px}
+.sub{text-align:center;color:#a9bad2}
+.platforms{
+ display:grid;grid-template-columns:repeat(2,1fr);
+ gap:12px;margin:25px 0;
+}
+.platform{
+ padding:17px;border:1px solid #31496e;
+ border-radius:12px;background:#14223b;
+ color:white;font-size:16px;cursor:pointer;
+}
+.platform.active{border:2px solid #48a5ff;background:#19365c}
+input{
+ width:100%;padding:17px;border-radius:10px;
+ border:1px solid #344968;background:#111c30;
+ color:white;font-size:15px;margin:10px 0;
+}
+button{
+ cursor:pointer;border:0;border-radius:10px;
+ padding:16px;font-weight:bold;font-size:16px;
+}
+#generate{
+ width:100%;background:#2589ed;color:white;
+}
+#generate:disabled{opacity:.6;cursor:wait}
+#status{
+ margin-top:20px;padding:15px;border-radius:10px;
+ background:#14223b;color:#c8d9ef;
+ display:none;line-height:1.5;
+}
+.results{margin-top:25px}
+.clip{
+ padding:17px;margin:12px 0;
+ background:#14223b;border:1px solid #31496e;
+ border-radius:12px;
+}
+.clip h3{margin-top:0}
+small{color:#a9bad2}
+footer{text-align:center;color:#8294ad;padding:30px}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">DV CLIPSS</div>
+ <p>Sua central de cortes com inteligência artificial</p>
+</header>
+
+<main>
+ <h1>Bem-vindo ao DV Clipss!</h1>
+ <p class="sub">Transforme vídeos e lives em clipes.</p>
+
+ <h3>1. Escolha a plataforma</h3>
+ <div class="platforms">
+  <button class="platform" data-platform="TikTok">TikTok</button>
+  <button class="platform" data-platform="Kick">Kick</button>
+  <button class="platform" data-platform="Twitch">Twitch</button>
+  <button class="platform" data-platform="YouTube">YouTube</button>
+ </div>
+
+ <h3>2. Cole o link do vídeo ou live</h3>
+ <input id="videoUrl" type="url"
+ placeholder="https://cole-seu-link-aqui">
+
+ <button id="generate">GERAR 5 CLIPES COM IA</button>
+
+ <div id="status"></div>
+ <section class="results" id="results"></section>
+</main>
+
+<footer>DV Clipss © 2026</footer>
+
+<script>
+let selectedPlatform = "";
+
+const buttons = document.querySelectorAll(".platform");
+const statusBox = document.getElementById("status");
+
+buttons.forEach(button => {
+ button.addEventListener("click", () => {
+  buttons.forEach(b => b.classList.remove("active"));
+  button.classList.add("active");
+  selectedPlatform = button.dataset.platform;
+  statusBox.style.display = "block";
+  statusBox.textContent = "Plataforma selecionada: " + selectedPlatform;
+ });
+});
+
+function validPlatform(url, platform) {
+ try {
+  const host = new URL(url).hostname.toLowerCase();
+  const domains = {
+   TikTok: ["tiktok.com"],
+   Kick: ["kick.com"],
+   Twitch: ["twitch.tv"],
+   YouTube: ["youtube.com", "youtu.be"]
+  };
+  return domains[platform].some(domain =>
+   host === domain || host.endsWith("." + domain)
+  );
+ } catch {
+  return false;
+ }
+}
+
+document.getElementById("generate").addEventListener("click", () => {
+ const url = document.getElementById("videoUrl").value.trim();
+ const results = document.getElementById("results");
+
+ if (!selectedPlatform) {
+  alert("Escolha uma plataforma primeiro!");
+  return;
+ }
+
+ if (!validPlatform(url, selectedPlatform)) {
+  alert("Cole um link válido da plataforma escolhida.");
+  return;
+ }
+
+ results.innerHTML = "";
+ statusBox.style.display = "block";
+ statusBox.textContent =
+  "Link validado! A interface está pronta, mas o processamento por IA ainda precisa ser conectado ao servidor. Nenhum clipe foi gerado ainda.";
+});
+</script>
+</body>
+</html>
